@@ -21,72 +21,72 @@ main:
     call GPIO_Config ; Call subroutine to config GPIO
     
 Start:
-            
+     
     movlw 70h
-    cpfseq PORTD,1
-    goto Is_Seq2    
-    call Seq1
+    cpfseq PORTD,1  ; is switch on RB7 closed?
+    goto Is_Seq2    ; No, test next switch
+    call Seq1	    ; Yes, go to Sequence 1
     goto Start
     
 Is_Seq2:
     movlw 0B0h
-    cpfseq PORTD,1
-    goto Is_Seq3
-    call Seq2
+    cpfseq PORTD,1  ; is switch on RB6 closed?
+    goto Is_Seq3    ; No, test next switch
+    call Seq2	    ; Yes, go to Sequence 2
     goto Start
     
 Is_Seq3:
     movlw 0D0h
-    cpfseq PORTD,1
-    goto Is_Seq4
-    call Seq3
+    cpfseq PORTD,1  ; is switch on RB5 closed?
+    goto Is_Seq4    ; No, test next switch
+    call Seq3	    ; Yes, go to Sequence 3
     goto Start
     
 Is_Seq4:
     movlw 0E0h
-    cpfseq PORTD,1
-    goto Start
-    call Seq4
+    cpfseq PORTD,1  ; is switch on RB4 closed?
+    goto Start	    ; No, test next switch
+    call Seq4	    ; Yes, go to Sequence 4
     goto Start
 
 Seq1:
-    movlw 0F0h
+    movlw 0F0h	    ; RF7 on, RF6 on, RF5 on, RF4 on
     movwf LATF,1 
     call Delay
     
-    movlw 00h
+    movlw 00h	    ; RF7 off; RF6 off, RF5 off, RF4 off
     movwf LATF,1 
     call Delay
     
     return
     
 Seq2:
-    movlw 0A0h
+    movlw 0A0h	    ; RF7 on, RF6 off, RF5 on, RF4 off
     movwf LATF,1 
     call Delay
     
-    movlw 50h
+    movlw 50h	    ; RF7 off, RF6 on, RF5 off, RF4 on
     movwf LATF,1 
     call Delay
 
     return
     
 Seq3:
-    movlw 90h
+    movlw 90h	    ; RF7 on, RF6 off, RF5 off, RF4 on
     movwf LATF,1 
     call Delay
     
-    movlw 60h
+    movlw 60h	    ; RF7 off, RF6 on, RF5 on, RF4 off
     movwf LATF,1 
     call Delay
     return
     
 Seq4:    
-    movlw 80h
+    movlw 80h	    ; RF7 on, RF6 off, RF5 off, RF4 off
     movwf LATF,1 
     call Delay
     
-    movlw 10h
+    movlw 10h	    ; RF7 off, RF6 off, RF5 off, RF4 on
     movwf LATF,1 
     call Delay
 
