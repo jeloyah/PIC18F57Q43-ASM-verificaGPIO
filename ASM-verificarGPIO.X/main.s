@@ -23,28 +23,28 @@ main:
 Start:
      
     movlw 70h
-    cpfseq PORTD,1  ; is switch on RB7 closed?
+    cpfseq PORTD,1  ; is switch on RD7 closed?
     goto Is_Seq2    ; No, test next switch
     call Seq1	    ; Yes, go to Sequence 1
     goto Start
     
 Is_Seq2:
     movlw 0B0h
-    cpfseq PORTD,1  ; is switch on RB6 closed?
+    cpfseq PORTD,1  ; is switch on RD6 closed?
     goto Is_Seq3    ; No, test next switch
     call Seq2	    ; Yes, go to Sequence 2
     goto Start
     
 Is_Seq3:
     movlw 0D0h
-    cpfseq PORTD,1  ; is switch on RB5 closed?
+    cpfseq PORTD,1  ; is switch on RD5 closed?
     goto Is_Seq4    ; No, test next switch
     call Seq3	    ; Yes, go to Sequence 3
     goto Start
     
 Is_Seq4:
     movlw 0E0h
-    cpfseq PORTD,1  ; is switch on RB4 closed?
+    cpfseq PORTD,1  ; is switch on RD4 closed?
     goto Start	    ; No, test next switch
     call Seq4	    ; Yes, go to Sequence 4
     goto Start
